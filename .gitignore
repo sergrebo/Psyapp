@@ -141,3 +141,12 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Base de datos SQLite (es un archivo local, no debe subirse a Git)
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+
+# Archivos temporales o de sistema
+.DS_Store
+Thumbs.db
