@@ -1,5 +1,7 @@
 import express from 'express';
 import sequelize from './config/database.js';
+// sequelize.sync({ alter: true }) solo crea las tablas de los modelos que estén cargados en memoria. Si creás el archivo pero nadie lo importa, Sequelize no lo conoce y no va a crear la tabla.
+import './models/Usuario.js'; // Importamos el modelo de Usuario para que Sequelize lo reconozca y pueda crear la tabla correspondiente en la base de datos
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,9 +31,12 @@ async function startServer() {
 
     // Encendemos el servidor en el puerto configurado
     app.listen(PORT, () => {
-      console.log('🚀 Servidor ejecutandose en: http://localhost:${PORT}');
+      console.log(`🚀 Servidor ejecutandose en: http://localhost:${PORT}`);
     });
   } catch (error) {
     console.log('❌ Error al iniciar el servidor o conectar la base de datos: ', error);
   }
 }
+
+// Llamamos a la función para arrancar el servidor
+startServer();
