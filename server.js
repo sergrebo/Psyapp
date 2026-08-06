@@ -1,7 +1,8 @@
 import express from 'express';
 import sequelize from './config/database.js';
 // sequelize.sync({ alter: true }) solo crea las tablas de los modelos que estén cargados en memoria. Si creás el archivo pero nadie lo importa, Sequelize no lo conoce y no va a crear la tabla.
-import './models/Usuario.js'; // Importamos el modelo de Usuario para que Sequelize lo reconozca y pueda crear la tabla correspondiente en la base de datos
+import './models/User.js'; // Importamos el modelo de User para que Sequelize lo reconozca y pueda crear la tabla correspondiente en la base de datos
+import './models/Role.js'; // Importamos el modelo de Role para que Sequelize lo reconozca y pueda crear la tabla correspondiente en la base de datos
 
 const app = express();
 const PORT = process.env.PORT || 3000;

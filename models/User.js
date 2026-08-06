@@ -1,16 +1,11 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../config/database.js';
 
-class Usuario extends Model {}
+class User extends Model {}
 
-Usuario.init(
+User.init(
     {
-        id: {
-            type: DataTypes.INTEGER,
-            autoIncrement: true,
-            primaryKey: true,
-        },
-        nombre: {
+        name: {
             type: DataTypes.STRING,
             allowNull: false,
         },
@@ -23,27 +18,29 @@ Usuario.init(
             type: DataTypes.STRING,
             allowNull: false,
         },
-        rol: {
-            type: DataTypes.ENUM('administrador', 'profesional'),
+        roleId: {
+            type: DataTypes.INTEGER,
             allowNull: false,
-            defaultValue: 'profesional',
+            references: {
+                model: 'roles',
+                key: 'id'
+            }
         },
     },
     {
         sequelize,
-        modelName: 'Usuario',
-        tableName: 'usuarios',
+        modelName: 'User',
+        tableName: 'users',
         timestamps: true, // Agrega createdAt y updatedAt automáticamente
     }
 );
 
-export default Usuario;
+export default User;
 
+// Borre la columna id porque Sequelize la agrega automáticamente como clave primaria y autoincremental.
 // DataTypes.INTEGER / STRING / ENUM: tipos de dato de cada columna.
 // autoIncrement: true: el id se genera solo (1, 2, 3...).
 // allowNull: false: la columna es obligatoria (no puede estar vacía).
 // unique: true: no puede haber dos emails iguales.
-// ENUM('administrador', 'profesional'): solo acepta esos dos valores.
-// defaultValue: 'profesional': si no se aclara, asume profesional.
 // Por defecto, Sequelize agrega automáticamente los campos createdAt y updatedAt a cada modelo, utilizando el tipo de datos DataTypes.DATE (que mapea a DATETIME en la base de datos).
 // El campo createdAt se establece con la fecha de inserción del registro, mientras que updatedAt se actualiza con cada modificación del registro.
