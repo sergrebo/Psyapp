@@ -1,8 +1,12 @@
 import express from 'express';
+import rolesRouter from './routes/roles.js';
+import usersRouter from './routes/users.js';
+import loginRouter from './routes/login.js';
 import sequelize from './config/database.js';
-// sequelize.sync({ alter: true }) solo crea las tablas de los modelos que estén cargados en memoria. Si creás el archivo pero nadie lo importa, Sequelize no lo conoce y no va a crear la tabla.
-import './models/User.js'; // Importamos el modelo de User para que Sequelize lo reconozca y pueda crear la tabla correspondiente en la base de datos
-import './models/Role.js'; // Importamos el modelo de Role para que Sequelize lo reconozca y pueda crear la tabla correspondiente en la base de datos
+// sequelize.sync({ alter: true }) solo crea las tablas de los modelos que estén cargados en memoria. 
+// Si creás el archivo pero nadie lo importa, Sequelize no lo conoce y no va a crear la tabla.
+import './models/User.js';
+import './models/Role.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +21,12 @@ app.use(express.static('public'));
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'El servidor está activo y funcionando' });
 });
+
+app.use('/roles', rolesRouter);
+
+app.use('/login', loginRouter);
+
+app.use('/users', usersRouter);
 
 // Función asíncrona para arrancar la base de datos y el servidor
 async function startServer() {

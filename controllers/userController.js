@@ -7,10 +7,12 @@ export const createUser = async (req, res) => {
         // Obtener datos del cuerpo de la solicitud
         const { name, email, password, roleId } = req.body;
         
+        // Validar los datos de la request???
+
         // Confirmo que el usuario no exista previamente.
         const existingUser = await User.findOne({ where: { email } });
         if (existingUser) {
-            return res.status(400).json({ message: 'Ya existe un usuario con ese email' });
+            return res.status(400).json({ message: 'Ya existe el usuario con ese email' });
         }
 
         // Encriptar la contraseña
@@ -30,14 +32,31 @@ export const createUser = async (req, res) => {
     }
 };
 
+export const loginUser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await User.findOne({ where: { email: email }});
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.status(401).json({ message: 'Invalid credentials' });
+        }
+
+        res.json({ message: 'Login successful', user });
+        // Aqui debe redireccionarse a la interfaz de usuario
+        
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}
+
 export const getAllUsers = async (req, res) => {
     try {
-        const users = await User.findAll({
-            include: [{
-                model: Role,
-                attributes: ['name']
-            }]
-        });
+        const users = await User.findAll({});
         res.json(users);
     } catch (error) {
         res.status(500).json({ message: error.message });

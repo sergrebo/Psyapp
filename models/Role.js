@@ -7,7 +7,6 @@ Role.init(
     {
         name: {
             type: DataTypes.STRING,
-            defaultValue: 'profesional',
             allowNull: false,
             unique: true,
         },
