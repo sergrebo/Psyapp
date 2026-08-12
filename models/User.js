@@ -1,38 +1,38 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../config/database.js';
 
-class User extends Model {}
+class User extends Model { }
 
 User.init(
-    {
-        name: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        email: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            unique: true,
-        },
-        password: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        roleId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: {
-                model: 'roles',
-                key: 'id'
-            }
-        },
+  {
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
     },
-    {
-        sequelize,
-        modelName: 'User',
-        tableName: 'users',
-        timestamps: true, // Agrega createdAt y updatedAt automáticamente
-    }
+    email: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
+    password: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    roleId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'roles',
+        key: 'id'
+      }
+    },
+  },
+  {
+    sequelize,
+    modelName: 'User',
+    tableName: 'users',
+    timestamps: true, // Agrega createdAt y updatedAt automáticamente
+  }
 );
 
 export default User;

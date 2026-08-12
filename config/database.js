@@ -3,7 +3,7 @@ import { Sequelize } from "sequelize";
 
 // Inicializamos la instancia de Sequelize para SQLite
 const sequelize = new Sequelize({
-  
+
   // Motor de la base de datos que vamos a usar. En este caso, SQLite.
   dialect: 'sqlite',
 

@@ -1,3 +1,3 @@
 export const validacion = (squema) => {
-    squema.parse(req.body);
+  squema.parse(req.body);
 }

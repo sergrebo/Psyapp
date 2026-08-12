@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
 const roleSchema = z.object({
-    name: z.string(),
+  name: z.string(),
 });
 
 export default roleSchema;
-    
