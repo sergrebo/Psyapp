@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
-const roleSchema = z.object({
-  name: z.string(),
+export const roleSchema = z.object({
+  name: z.string()
+    .min(3, { message: "El nombre del rol debe tener al menos 3 caracteres" }),
 });
-
-export default roleSchema;

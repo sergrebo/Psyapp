@@ -37,7 +37,7 @@ Patient.init(
     },
     obraSocial: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
     },
     observations: {
       type: DataTypes.TEXT,
